@@ -2,6 +2,9 @@ For the configuration, please check the comments in the [Config file](https://gi
 
 You can modify the most relevant fields with the `/io config` command.
 
+## How does it work?
+It only ticks entities every nth tick, and by smartly deciding on that slowdown factor n it can easily cut down entity ticks to 20% without being noticeable at all. Far away entities basically move in slow motion.
+
 ## How does it calculate the slowdown factor?
 First, it is checked whether the entity is rendered (singleplayer only), within tracking distance, and within viewport (singleplayer only) to determine the `blocksPerLevel`.
 

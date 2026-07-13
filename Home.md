@@ -1,4 +1,4 @@
-For the configuration, please check the comments in the [Config file](https://github.com/Luke100000/ImmersiveOptimization/blob/1.20.1/common/src/main/java/net/conczin/immersive_optimization/config/Config.java).
+For the configuration, please check the comments in the [Config file](https://github.com/Luke100000/ImmersiveOptimization/blob/HEAD/common/src/main/java/net/conczin/immersive_optimization/config/Config.java).
 
 You can modify the most relevant fields with the `/io config` command.
 
@@ -27,4 +27,9 @@ Press F3 to see your current dimensions stats (On integrated servers only), or `
 * Culled: How many % of entities have been culled by the respective filters (no duplicates, tracking does not also contain distance).
 
 ## Blacklist
-Most entities don't mind being updated at a slower pace, but some may experience wrong behavior. The config has a blacklist, accepting individual entity types (e.g.: `minecraft:player`) and mod namespaces (e.g.: `create`).
+Most entities don't mind being updated at a slower pace, but some may experience incorrect behavior. The entities config map accepts rules set to false for blacklisting or true for whitelisting. Rules are checked in this order:
+
+1. Entity type, e.g. `minecraft:player`
+2. Entity tags, e.g. `#minecraft:raiders`, with smaller tags taking priority
+3. Mod namespace, e.g. `create`
+4. `*`
